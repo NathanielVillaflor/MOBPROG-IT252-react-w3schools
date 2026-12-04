@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 
 function Son(props) {
   return (
-    <div style={{background: 'lightgreen'}}>
+    <div style={{background: 'blue'}}>
       <h2>Son</h2>
       <div>{props.children}</div>
     </div>
@@ -12,7 +12,7 @@ function Son(props) {
 function Daughter(props) {
   const {brand, model} = props;
   return (
-    <div style={{background: 'lightblue'}}>
+    <div style={{background: 'orange'}}>
       <h2>Daughter</h2>
       <div>{props.children}</div>
     </div>
@@ -26,13 +26,13 @@ function Parent() {
       <Son>
         <p>
           This was written in the Parent component,
-          but displayed as a part of the Son component
+          but displayed as a part of the Son component also change the color from lightgreen to blue
         </p>
       </Son>
       <Daughter>
         <p>
           This was written in the Parent component,
-          but displayed as a part of the Daughter component
+          but displayed as a part of the Daughter component also change the color from lightblue to orange
         </p>
       </Daughter>
     </div>
