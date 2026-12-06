@@ -10,10 +10,10 @@ import './styles/global.css';
 import './styles/Variables.scss';
 
 // React Suspense (Lazy loading the Contact Form)
-const ContactForm = lazy(() => import('./components/ContactForm'));
+const ContactForm = lazy(() => import('./components/Contactform'));
 
 // Wrapping ProjectCard with our HOC
-const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
+const LoggedProjectCard = withLogger(ProjectCard, 'Projectcard');
 
 const PortfolioContent = () => {
   const { state, dispatch } = useContext(ThemeContext); // useContext
