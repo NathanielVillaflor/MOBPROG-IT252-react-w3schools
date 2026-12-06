@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { ThemeProvider, ThemeContext } from './context/ThemeContext';
+import { ThemeProvider, ThemeContext } from './context/Themecontext';
 import headerStyles from './components/Header.module.css';
-import LegacyBadge from './components/LegacyBadge';
-import ProjectCard from './components/ProjectCard';
+import LegacyBadge from './components/Legacybadge';
+import ProjectCard from './components/Projectcard';
 import Modal from './components/Modal';
-import withLogger from './hoc/withLogger';
+import withLogger from './hoc/Withlogger';
 import './styles/global.css';
-import './styles/variables.scss';
+import './styles/Variables.scss';
 
 // React Suspense (Lazy loading the Contact Form)
 const ContactForm = lazy(() => import('./components/ContactForm'));
