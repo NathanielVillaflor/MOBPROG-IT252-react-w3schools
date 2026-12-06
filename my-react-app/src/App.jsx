@@ -60,7 +60,7 @@ const PortfolioContent = () => {
       
       {/* Navigation using CSS Modules & React Router */}
       <nav className={headerStyles.navbar}>
-        <h2>Juan Dela Cruz | APC</h2>
+        <h2>Nathaniel Villaflor | APC</h2>
         <div>
           <Link to="/" style={{ color: 'white', marginRight: '15px' }}>Projects</Link>
           <Link to="/contact" style={{ color: 'white', marginRight: '15px' }}>Contact</Link>
