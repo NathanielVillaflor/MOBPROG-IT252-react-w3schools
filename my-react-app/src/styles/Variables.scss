@@ -1,0 +1,10 @@
+$apc-blue: #003366;
+$apc-gold: #f2a900;
+$mobile-breakpoint: 768px;
+
+.apc-banner {
+  background-color: $apc-blue;
+  color: $apc-gold;
+  padding: 1rem;
+  text-align: center;
+}
