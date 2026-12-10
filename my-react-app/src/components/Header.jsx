@@ -8,6 +8,7 @@ const links = [
   { to: '/home', label: 'Home' },
   { to: '/projects', label: 'Levels' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/arcade', label: 'Arcade' },
   { to: '/guestbook', label: 'Save' },
   { to: '/credits', label: 'Credits' },
 ];

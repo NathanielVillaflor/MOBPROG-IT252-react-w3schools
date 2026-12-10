@@ -12,6 +12,7 @@ const Projects = lazy(() => import('./pages/Projects.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
 const Guestbook = lazy(() => import('./pages/GuestBook.jsx'));
 const Credits = lazy(() => import('./pages/Credits.jsx'));
+const Arcade = lazy(() => import('./pages/Arcade.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const titles = {
@@ -21,6 +22,7 @@ const titles = {
   '/gallery': 'Gallery',
   '/guestbook': 'Guestbook',
   '/credits': 'Credits',
+  '/arcade': 'Arcade',
 };
 
 const App = () => {
@@ -54,6 +56,7 @@ const App = () => {
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/guestbook" element={<Guestbook />} />
             <Route path="/credits" element={<Credits />} />
+            <Route path="/arcade" element={<Arcade />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

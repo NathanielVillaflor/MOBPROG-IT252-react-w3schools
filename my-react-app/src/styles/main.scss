@@ -492,3 +492,129 @@
     animation: none;
   }
 }
+
+// ---------- Arcade: Block Drop game ----------
+.arcade-keys {
+  font-size: 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+.block-drop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+
+  &-board {
+    position: relative;
+    @include pixel-border(var(--border));
+
+    canvas {
+      display: block;
+      width: min(240px, 70vw);
+      height: auto;
+      image-rendering: pixelated;
+    }
+  }
+
+  &-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+    background: rgba(5, 8, 5, 0.85);
+    color: $px-soft;
+
+    p {
+      margin: 0;
+    }
+
+    &-title {
+      font-family: var(--font-pixel);
+      font-size: 0.8rem;
+      color: $px-neon;
+      text-transform: uppercase;
+    }
+  }
+
+  // Phones: stats in a compact 3-column grid under the touch buttons
+  &-side {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 360px;
+
+    // Tablets and up: one column beside the board
+    @include respond($bp-tablet) {
+      order: 0;
+      display: flex;
+      flex-direction: column;
+      width: 150px;
+    }
+
+    .btn {
+      width: 100%;
+      font-size: 0.5rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &-stat {
+    background: var(--surface);
+    padding: 0.5rem 0.75rem;
+    @include pixel-border(var(--border), 3px, false);
+  }
+
+  &-label {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin: 0 0 0.3rem;
+  }
+
+  &-value {
+    font-size: 1.8rem;
+    line-height: 1;
+    margin: 0;
+  }
+
+  // Touch buttons: only on phones and small tablets
+  &-pad {
+    order: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+
+    button {
+      width: 3.2rem;
+      height: 3.2rem;
+      font-size: 1.4rem;
+      background: var(--surface);
+      color: var(--primary);
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      @include pixel-border(var(--border), 3px, false);
+
+      &:active {
+        transform: translate(2px, 2px);
+      }
+    }
+
+    @include respond($bp-tablet) {
+      display: none;
+    }
+  }
+}
