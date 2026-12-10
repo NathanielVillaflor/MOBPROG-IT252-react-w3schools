@@ -1,0 +1,13 @@
+// Sass variables — APC brand colors
+$apc-blue: #003366;
+$apc-gold: #F2A900;
+$radius: 14px;
+$gap: 1.25rem;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+@mixin respond($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}

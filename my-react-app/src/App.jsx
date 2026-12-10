@@ -1,14 +1,63 @@
-App.jsx
- 
-function App() {
+// Checklist: React Router, React.lazy + Suspense, useContext, useEffect (document title), CSS-in-JS
+import { lazy, Suspense, useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
+import { useTheme } from './context/ThemeContext.jsx';
+import Home from './pages/Home.jsx';
+
+// Lazy-loaded pages: their code downloads only when the route is visited
+const Projects = lazy(() => import('./pages/Projects.jsx'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
+const Guestbook = lazy(() => import('./pages/Guestbook.jsx'));
+const Credits = lazy(() => import('./pages/Credits.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+
+const titles = {
+  '/home': 'Home',
+  '/projects': 'Projects',
+  '/gallery': 'Gallery',
+  '/guestbook': 'Guestbook',
+  '/credits': 'Credits',
+};
+
+const App = () => {
+  const { theme } = useTheme();
+  const { pathname } = useLocation();
+
+  // useEffect: update the browser tab title and scroll to top on every page change
+  useEffect(() => {
+    document.title = `${titles[pathname] ?? 'Page'} | Nathaniel Villaflor`;
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  // CSS-in-JS: inline style object driven by theme state
+  const loaderStyle = {
+    padding: '4rem 1rem',
+    textAlign: 'center',
+    color: theme === 'dark' ? '#cbd5e1' : '#003366',
+  };
+
   return (
-<div className="App">
-<h1>Hello MOBPROG IT-252 World!</h1>
-<h2>Happy 2026 SoCITFest!</h2>
-<h3>Have a great long holiday week!</h3>
-<h3>Nathaniel Villaflor</h3>
-</div>
+    <div className="app">
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Header />
+      <main id="main">
+        <Suspense fallback={<p style={loaderStyle}>Loading…</p>}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/guestbook" element={<Guestbook />} />
+            <Route path="/credits" element={<Credits />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
   );
-}
- 
+};
+
 export default App;
