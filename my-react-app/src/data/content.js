@@ -6,19 +6,20 @@ export const profile = {
   role: 'IT Student · Asia Pacific College',
   tagline: 'I build web and mobile apps that are simple to use.', // TODO: write your own
   about:
-    'TODO: Write 2–3 sentences about yourself: your program, what you like building, and what you want to do after college.',
+    'I Like to play games, such as Genshin Impact, Mobile Legends:Bang Bang, Roblox Etc.',
+    'I Also like developing games and also made a system'
   skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Git & GitHub', 'Figma'], // TODO
-  email: 'your.email@student.apc.edu.ph', // TODO
-  github: 'https://github.com/your-username', // TODO
-  linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
+  email: 'njvillaflor@student.apc.edu.ph', // TODO
+  github: 'https://github.com/NathanielVillaflor', // TODO
+  linkedin: 'https://www.linkedin.com/in/nathaniel-villaflor-63709524b/', // TODO
 };
 
 export const projects = [
   // TODO: replace with your real projects
   { id: 1, title: 'Personal Profile Website', course: 'MOBPROG', category: 'web', year: 2026, featured: true,
     description: 'This site — a React portfolio with routing, a gallery and a guestbook.' },
-  { id: 2, title: 'Smart Cake Ordering System', course: 'Systems Analysis', category: 'web', year: 2026, featured: false,
-    description: 'Ordering system with chatbot help and generated cake designs.' },
+  { id: 2, title: 'SWOSCAGCD', course: 'PBL', category: 'All Around System (Web/Mobile)', year: 2026, featured: false,
+    description: 'Smart Web Ordering System with Chatbot Assistance and Generative Cake Design. Ordering system with an AI chatbot and AI generated cake designs.' },
   { id: 3, title: 'Food Warmer Locker', course: 'Entrepreneurship', category: 'business', year: 2026, featured: false,
     description: 'Business proposal for a heated pick-up locker for food orders.' },
   { id: 4, title: 'bWAPP Pentest Report', course: 'Web Security', category: 'security', year: 2026, featured: true,
