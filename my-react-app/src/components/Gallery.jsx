@@ -53,7 +53,10 @@ const Gallery = ({ photos }) => {
         {selected && (
           <figure className="modal-figure">
             <img src={`${import.meta.env.BASE_URL}${selected.src}`} alt={selected.alt} />
-            <figcaption>{selected.caption}</figcaption>
+            <figcaption>
+              <span className="gallery-title">{selected.caption}</span>
+              {selected.description && <span className="gallery-desc">{selected.description}</span>}
+            </figcaption>
           </figure>
         )}
       </Modal>

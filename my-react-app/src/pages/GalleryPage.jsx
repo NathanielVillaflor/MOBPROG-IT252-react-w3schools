@@ -4,8 +4,11 @@ import { photos } from '../data/content.js';
 
 const GalleryPage = () => (
   <section className="container section">
-    <h1>Gallery</h1>
-    <p className="muted">Moments from school and life. Tap a photo to view it larger.</p>
+    <h1>Gallery: Rizal, Art and Friends</h1>
+    <p className="muted">
+      A trip to the National Museum of Fine Arts for Rizal portraits and Philippine masterpieces, plus a
+      game night with my friends. Tap a photo to see it bigger.
+    </p>
     <Gallery photos={photos} />
   </section>
 );

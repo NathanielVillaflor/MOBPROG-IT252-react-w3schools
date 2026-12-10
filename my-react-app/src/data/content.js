@@ -35,13 +35,37 @@ export const projects = [
 export const categories = ['all', 'web', 'security', 'business'];
 
 export const photos = [
-  // TODO: put your own photos in public/images and update src, alt and caption
-  { id: 1, src: 'images/photo-1.svg', alt: 'Me at the APC campus', caption: 'Campus Day', tag: 'school' },
-  { id: 2, src: 'images/photo-2.svg', alt: 'Our team at a hackathon', caption: 'Hackathon', tag: 'tech' },
-  { id: 3, src: 'images/photo-3.svg', alt: 'Student organization event', caption: 'Org Event', tag: 'school' },
-  { id: 4, src: 'images/photo-4.svg', alt: 'Team project presentation', caption: 'Team Project', tag: 'tech' },
-  { id: 5, src: 'images/photo-5.svg', alt: 'My desk setup', caption: 'Workspace', tag: 'personal' },
-  { id: 6, src: 'images/photo-6.svg', alt: 'Weekend trip with friends', caption: 'Weekend Trip', tag: 'personal' },
+  // Each photo: caption = title, description = the line under it, alt = what it shows (for screen readers)
+  {
+    id: 1, src: 'images/spoliarium.jpg', tag: 'museum', caption: 'The Spoliarium',
+    description: "Juan Luna's huge 1884 masterpiece of fallen gladiators, seen up close.",
+    alt: 'The Spoliarium painting: fallen gladiators being dragged across a stone floor',
+  },
+  {
+    id: 2, src: 'images/rizal-imitacion.jpg', tag: 'museum', caption: "Rizal's Last Gift",
+    description: "Rizal's copy of Imitación de Cristo, signed for Josephine Bracken in 1896, beside a small sculpture.",
+    alt: 'Museum case with a small sculpture and a book titled Imitación de Cristo with a handwritten dedication',
+  },
+  {
+    id: 3, src: 'images/rizal-de-la-rosa.jpg', tag: 'museum', caption: 'Rizal by de la Rosa',
+    description: 'Fabián de la Rosa’s portrait of Dr. José Rizal, oil on canvas, around 1923.',
+    alt: 'Oil portrait of José Rizal in a brown suit inside a gold frame',
+  },
+  {
+    id: 4, src: 'images/rizal-amorsolo.jpg', tag: 'museum', caption: 'Rizal by Amorsolo',
+    description: 'Fernando Amorsolo’s 1968 portrait of Rizal, with his execution at Bagumbayan behind him.',
+    alt: 'Painting of Rizal seated in profile in a black suit, with a small execution scene behind him',
+  },
+  {
+    id: 5, src: 'images/museum-staircase.jpg', tag: 'museum', caption: 'Looking Down',
+    description: "The museum's marble staircase, spiralling down from the top floor.",
+    alt: 'View down a stairwell with wooden railings, iron balusters and marble steps',
+  },
+  {
+    id: 6, src: 'images/friends.jpg', tag: 'friends', caption: 'Game Night Squad',
+    description: 'Mobile games and peace signs with my friends from the Student Builder Group.',
+    alt: 'Five friends around a white table with their phones, posing for the camera',
+  },
 ];
 
 export const credits = [
@@ -57,6 +81,7 @@ export const credits = [
   { name: 'Cat Chase game', url: '/arcade', use: 'My own maze-chase game starring my alien cat, built with React and canvas with AI help' },
   { name: 'MDN — Web Audio API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API', use: 'Retro sound effects in Block Drop' },
   { name: 'MDN — Canvas API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API', use: 'Drawing the Block Drop board' },
+  { name: 'Gallery photos', url: '/gallery', use: 'Taken by me. Artworks by Juan Luna, Fabián de la Rosa and Fernando Amorsolo' },
   { name: 'Alien cat pixel art', url: '/images/alien-cat.svg', use: 'My own mascot design, drawn with AI help' },
   { name: 'Claude (AI assistant)', url: 'https://claude.ai/', use: 'Code generation help — see AI links below' },
 ];
