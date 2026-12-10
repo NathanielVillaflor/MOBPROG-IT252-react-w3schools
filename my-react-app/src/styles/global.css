@@ -6,6 +6,8 @@
 }
 
 :root {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-body: "VT323", monospace;
   --primary: #003366;
   --accent: #F2A900;
   --accent-soft: rgba(242, 169, 0, 0.18);

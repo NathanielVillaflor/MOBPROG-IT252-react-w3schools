@@ -1,6 +1,6 @@
 // Checklist: React Router, React.lazy + Suspense, useContext, useEffect (document title), CSS-in-JS
 import { lazy, Suspense, useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import { useTheme } from './context/ThemeContext.jsx';
@@ -41,22 +41,26 @@ const App = () => {
     color: theme === 'dark' ? '#cbd5e1' : '#003366',
   };
 
- return (
-  <div className="app">
-    {!isStart && <a href="#main" className="skip-link">Skip to content</a>}
-    {!isStart && <Header />}
-    <main id="main">
-      <Suspense fallback={<p style={loaderStyle}>Loading…</p>}>
-        <Routes>
-          <Route path="/" element={<StartScreen />} />
-          <Route path="/home" element={<Home />} />
-          {/* ...other routes stay the same */}
-        </Routes>
-      </Suspense>
-    </main>
-    {!isStart && <Footer />}
-  </div>
-);
+  return (
+    <div className="app">
+      {!isStart && <a href="#main" className="skip-link">Skip to content</a>}
+      {!isStart && <Header />}
+      <main id="main">
+        <Suspense fallback={<p style={loaderStyle}>Loading…</p>}>
+          <Routes>
+            <Route path="/" element={<StartScreen />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/guestbook" element={<Guestbook />} />
+            <Route path="/credits" element={<Credits />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+      {!isStart && <Footer />}
+    </div>
+  );
 };
 
 export default App;
