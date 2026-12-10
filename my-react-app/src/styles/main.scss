@@ -870,3 +870,9 @@
     margin: 0;
   }
 }
+
+// Cat Chase uses the same arcade layout as Block Drop, with a wider board
+.cat-chase .block-drop-board canvas {
+  width: min(456px, 88vw);
+  touch-action: none; // lets swipes steer instead of scrolling
+}

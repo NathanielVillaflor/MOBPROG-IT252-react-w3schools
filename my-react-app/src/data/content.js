@@ -54,6 +54,7 @@ export const credits = [
   { name: 'MDN — IntersectionObserver', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API', use: 'Scroll reveal effect' },
   { name: 'Google Fonts', url: 'https://fonts.google.com/', use: 'Press Start 2P and VT323 pixel fonts' },
   { name: 'Block Drop game', url: '/arcade', use: 'My own falling-block puzzle game, built with React and canvas with AI help' },
+  { name: 'Cat Chase game', url: '/arcade', use: 'My own maze-chase game starring my alien cat, built with React and canvas with AI help' },
   { name: 'MDN — Web Audio API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API', use: 'Retro sound effects in Block Drop' },
   { name: 'MDN — Canvas API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API', use: 'Drawing the Block Drop board' },
   { name: 'Alien cat pixel art', url: '/images/alien-cat.svg', use: 'My own mascot design, drawn with AI help' },

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import BlockDrop from '../components/BlockDrop.jsx';
+import CatChase from '../components/CatChase.jsx';
 import { useXP } from '../context/XPContext.jsx';
 import { quests } from '../data/quests.js';
 
@@ -13,10 +14,10 @@ const games = [
     ready: true,
   },
   {
-    id: 'mystery',
-    name: '???',
-    blurb: 'A second game is coming soon.',
-    ready: false,
+    id: 'cat-chase',
+    name: 'Cat Chase',
+    blurb: 'Guide the alien cat through the maze, eat every pellet and dodge the bugs.',
+    ready: true,
   },
 ];
 
@@ -64,6 +65,23 @@ const Arcade = () => {
           Keys: ← → move · ↑ rotate · ↓ soft drop · Space hard drop · P pause
         </p>
         <BlockDrop />
+        <p className="arcade-back">
+          <button type="button" className="btn btn-outline" onClick={() => setGame(null)}>
+            ◀ Back to games
+          </button>
+        </p>
+      </section>
+    );
+  }
+
+  if (game === 'cat-chase') {
+    return (
+      <section className="container section">
+        <h1>Cat Chase</h1>
+        <p className="muted arcade-keys">
+          Keys: arrow keys or WASD to steer · P pause · On phones: swipe the maze or use the arrows
+        </p>
+        <CatChase />
         <p className="arcade-back">
           <button type="button" className="btn btn-outline" onClick={() => setGame(null)}>
             ◀ Back to games
