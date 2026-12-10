@@ -1,0 +1,37 @@
+// Sass variables — APC brand colors
+$apc-blue: #003366;
+$apc-gold: #F2A900;
+$radius: 14px;
+$gap: 1.25rem;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+@mixin respond($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// Pixel theme tools
+$pixel: 4px;
+$px-ink: #000000;
+$px-light: #f4f4f4;
+
+// Square "pixel" border made of 4 shadows, plus an optional hard drop shadow
+@mixin pixel-border($color: $px-light, $size: $pixel, $drop: true) {
+  border-radius: 0;
+  @if $drop {
+    box-shadow:
+      0 (-$size) 0 0 $color,
+      0 $size 0 0 $color,
+      (-$size) 0 0 0 $color,
+      $size 0 0 0 $color,
+      ($size * 2) ($size * 2) 0 0 $px-ink;
+  } @else {
+    box-shadow:
+      0 (-$size) 0 0 $color,
+      0 $size 0 0 $color,
+      (-$size) 0 0 0 $color,
+      $size 0 0 0 $color;
+  }
+}
