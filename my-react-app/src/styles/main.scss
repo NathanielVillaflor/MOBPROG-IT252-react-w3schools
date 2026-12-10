@@ -820,3 +820,53 @@
     animation: none;
   }
 }
+
+// ---------- Home: level cards ----------
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body);
+    font-size: 1.9rem;
+    line-height: 1.15;
+    text-transform: none;
+    color: var(--text);
+  }
+
+  .status {
+    margin-top: auto;   // keeps the status at the bottom so cards line up
+    padding-top: 0.75rem;
+  }
+
+  .btn {
+    margin-top: 0.75rem;
+  }
+
+  &.is-locked {
+    opacity: 0.75;
+  }
+
+  &-quests {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+
+    li {
+      color: var(--muted);
+    }
+
+    .is-done {
+      color: var(--text);
+    }
+  }
+
+  &-note {
+    color: var(--muted);
+    margin: 0;
+  }
+}

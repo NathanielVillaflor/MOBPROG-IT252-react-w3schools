@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
-import ProjectCard from '../components/ProjectCard.jsx';
-import { profile, projects } from '../data/content.js';
+import LevelCard from '../components/LevelCard.jsx';
+import { profile } from '../data/content.js';
+import { levels } from '../data/quests.js';
 import useReveal from '../hooks/useReveal.js';
 import { useXP } from '../context/XPContext.jsx';
 
 const Home = () => {
   const aboutRef = useReveal();
   const { started, isMax, dispatch } = useXP();
-  const { name, role, tagline, about, skills, email, github, linkedin } = profile;
+  const { name, tagline, about, skills, email, github, linkedin } = profile;
 
   return (
     <>
@@ -43,13 +44,11 @@ const Home = () => {
       </section>
 
       <section className="container section">
-        <h2>Select level</h2>
+        <h2>Levels</h2>
         <div className="card-grid">
-          {projects
-            .filter((project) => project.onHome)
-            .map(({ id, ...project }, index) => (
-              <ProjectCard key={id} level={index + 1} compact {...project} />
-            ))}
+          {levels.map((lvl) => (
+            <LevelCard key={lvl.level} {...lvl} />
+          ))}
         </div>
       </section>
 

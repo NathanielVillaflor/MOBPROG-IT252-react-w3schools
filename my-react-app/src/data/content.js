@@ -19,16 +19,16 @@ export const profile = {
 export const projects = [
   // TODO: replace with your real projects
   { id: 1, title: 'Personal Profile Website', course: 'MOBPROG', category: 'web', year: 2026, featured: true,
-    stars: 3, status: 'cleared', onHome: true,
+    stars: 3,
     description: 'This site — a React portfolio with routing, a gallery and a guestbook.' },
   { id: 2, title: 'SWOSCAGCD', course: 'PBL', category: 'All Around System (Web/Mobile)', year: 2026, featured: false,
-    stars: 2, status: 'cleared', onHome: true,
+    stars: 2,
     description: 'Smart Web Ordering System with Chatbot Assistance and Generative Cake Design. Ordering system with an AI chatbot and AI generated cake designs.' },
   { id: 3, title: 'Food Warmer Locker', course: 'Entrepreneurship', category: 'business', year: 2026, featured: false,
-    stars: 2, status: 'cleared',
+    stars: 2,
     description: 'Business proposal for a heated pick-up locker for food orders.' },
   { id: 4, title: 'bWAPP Pentest Report', course: 'Web Security', category: 'security', year: 2026, featured: true,
-    stars: 1, status: 'boss', onHome: true,
+    stars: 1,
     description: 'Group vulnerability assessment of an intentionally vulnerable web app.' },
 ];
 

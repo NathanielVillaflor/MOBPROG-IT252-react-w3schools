@@ -13,6 +13,14 @@ export const quests = [
   { id: 'sign-guestbook', xp: 50, to: '/guestbook', title: 'Sign the guestbook', hint: 'Fill in the form and press Sign guestbook.' },
 ];
 
+// The 3 levels shown on Home. LV 1's quests add up to 100 XP and LV 2's to another 100,
+// so finishing a level's quests is exactly what levels the visitor up.
+export const levels = [
+  { level: 1, name: 'Explorer', questIds: ['visit-projects', 'filter-projects', 'visit-gallery', 'open-photo'] },
+  { level: 2, name: 'Night Owl', questIds: ['toggle-theme', 'visit-credits', 'sign-guestbook'] },
+  { level: 3, name: 'Arcade', questIds: [], isArcade: true },
+];
+
 // Which pages count as a quest just by visiting them
 export const visitQuests = {
   '/projects': 'visit-projects',
