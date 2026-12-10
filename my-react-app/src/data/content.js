@@ -5,9 +5,11 @@ export const profile = {
   name: 'Nathaniel Villaflor',
   role: 'IT Student · Asia Pacific College',
   tagline: 'I build web and mobile apps that are simple to use.', // TODO: write your own
-  about:
-    'I Like to play games, such as Genshin Impact, Mobile Legends:Bang Bang, Roblox Etc. ' +
+  // Each string in this list shows as its own paragraph
+  about: [
+    'I Like to play games, such as Genshin Impact, Mobile Legends:Bang Bang, Roblox Etc.',
     'I Also like developing games and also made a system.',
+  ],
   skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Git & GitHub', 'Figma'], // TODO
   email: 'njvillaflor@student.apc.edu.ph', // TODO
   github: 'https://github.com/NathanielVillaflor', // TODO

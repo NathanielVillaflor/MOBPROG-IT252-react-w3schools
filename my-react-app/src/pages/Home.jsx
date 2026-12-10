@@ -28,7 +28,9 @@ const Home = () => {
 
       <section className="container section reveal" ref={aboutRef}>
         <h2>About me</h2>
-        <p>{about}</p>
+        {about.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         <h3>Skills</h3>
         <ul className="skill-list">
           {skills.map((skill) => (
