@@ -9,7 +9,7 @@ import Home from './pages/Home.jsx';
 // Lazy-loaded pages: their code downloads only when the route is visited
 const Projects = lazy(() => import('./pages/Projects.jsx'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
-const Guestbook = lazy(() => import('./pages/Guestbook.jsx'));
+const Guestbook = lazy(() => import('./pages/GuestBook.jsx'));
 const Credits = lazy(() => import('./pages/Credits.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
