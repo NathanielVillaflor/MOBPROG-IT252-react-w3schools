@@ -1,30 +1,46 @@
 // Checklist: destructuring props, ternary, JSX "if" before return, props.children, CSS-in-JS
 import { useTheme } from '../context/ThemeContext.jsx';
 
-const ProjectCard = ({ title, course, description, year, featured, children }) => {
+const ProjectCard = ({ level, title, course, description, year, featured, stars = 1, status, compact = false, children }) => {
   const { theme } = useTheme();
 
   // JSX "if statement": decide the badge before the return
   let badge = null;
-  if (featured) {
+  if (featured && !compact) {
     badge = <span className="badge badge-featured">Featured</span>;
   }
 
-  // CSS-in-JS: style object that changes with the theme
-  const cardStyle = {
-    borderTop: `4px solid ${featured ? '#F2A900' : theme === 'dark' ? '#4d7ab3' : '#003366'}`,
+  // CSS-in-JS: status color depends on the status and the theme
+  const statusStyle = {
+    color: status === 'boss' ? 'var(--error)' : theme === 'dark' ? '#39ff14' : '#0b6b00',
   };
 
   return (
-    <article className="card project-card" style={cardStyle}>
+    <article className="card project-card">
+      <p className="level-tag">
+        LV {level}{' '}
+        <span className="stars" aria-label={`${stars} of 3 stars`}>
+          {'\u2605'.repeat(stars)}
+          {'\u2606'.repeat(3 - stars)}
+        </span>
+      </p>
       <div className="project-card-top">
         <h3>{title}</h3>
         {badge}
       </div>
-      <p className="muted">
-        {course} · {year}
-      </p>
-      <p>{description}</p>
+      {!compact && (
+        <>
+          <p className="muted">
+            {course} · {year}
+          </p>
+          <p>{description}</p>
+        </>
+      )}
+      {status && (
+        <p className="status" style={statusStyle}>
+          {status === 'boss' ? 'Boss fight' : 'Cleared'}
+        </p>
+      )}
       {children}
     </article>
   );

@@ -13,7 +13,7 @@ const getInitialTheme = () => {
   } catch {
     // localStorage can be blocked (private mode) — fall back below
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark'; // night level (green and black) is the default look
 };
 
 // Reducer handles every theme action in one place

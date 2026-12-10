@@ -51,7 +51,7 @@ const Projects = () => {
 
       <div className="card-grid" style={{ opacity: isPending ? 0.6 : 1 }}>
         {filtered.length > 0 ? (
-          filtered.map(({ id, ...project }) => <ProjectCard key={id} {...project} />)
+          filtered.map(({ id, ...project }) => <ProjectCard key={id} level={id} {...project} />)
         ) : (
           <p>No projects match your filter.</p>
         )}

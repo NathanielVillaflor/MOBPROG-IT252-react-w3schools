@@ -3,88 +3,78 @@
 
 .btn {
   display: inline-block;
-  padding: 0.7rem 1.3rem;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 700;
+  padding: 0.9rem 1.2rem;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  text-transform: uppercase;
   text-decoration: none;
+  border: 0;
   cursor: pointer;
-  border: 2px solid transparent;
-  transition: transform 0.15s ease;
+  @include pixel-border($px-ink, 3px, false);
 
-  &:hover {
-    transform: translateY(-2px);
+  // arcade "press" effect
+  &:active {
+    transform: translate(2px, 2px);
   }
 
   &-primary {
-    background: $px-neon;
-    color: #1b1b1b;
-
-    &:visited {
-      color: #1b1b1b;
-    }
+    background: var(--primary);
+    color: var(--bg);
+    &:visited { color: var(--bg); }
   }
 
   &-outline {
-    border-color: currentColor;
-    color: #ffffff;
-
-    &:visited {
-      color: #ffffff;
-    }
+    background: var(--surface);
+    color: var(--primary);
+    @include pixel-border(var(--border), 3px, false);
+    &:visited { color: var(--primary); }
   }
 }
 
 .hero {
-  background: linear-gradient(135deg, $apc-blue 0%, #0b4f8a 100%);
-  color: #ffffff;
-  padding: 3rem 0;
-
-  h1 {
-    color: #ffffff;
-    margin: 0.25rem 0 0.75rem;
-  }
-
-  .highlight {
-    color: $apc-gold;
-  }
+  padding: 3rem 0 1rem;
 
   .eyebrow {
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--primary);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.8rem;
-    opacity: 0.85;
-    margin: 0;
+    margin: 0 0 1rem;
   }
 
   .lead {
-    font-size: 1.15rem;
-    max-width: 34rem;
+    font-size: 2.1rem;
+    line-height: 1.3;
+    margin: 0 0 1.5rem;
   }
 
   &-inner {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
+    align-items: center;
     gap: 2rem;
-    align-items: flex-start;
 
     @include respond($bp-tablet) {
       flex-direction: row;
       align-items: center;
-      justify-content: space-between;
     }
   }
 
   &-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+    gap: 1.25rem;
   }
+}
 
-  @include respond($bp-tablet) {
-    padding: 5rem 0;
-  }
+// Game dialog box around the intro text
+.dialog-box {
+  flex: 1;
+  width: 100%;
+  background: var(--surface);
+  padding: 1.5rem;
+  @include pixel-border(var(--border));
 }
 
 .avatar {
@@ -107,14 +97,19 @@
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: $radius;
   padding: $gap;
+  border: 0;
+  @include pixel-border(var(--border));
 }
 
 .project-card {
   h3 {
     margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.9rem;
+    line-height: 1.15;
+    text-transform: none;
+    color: var(--text);
   }
 
   &-top {
@@ -125,15 +120,39 @@
   }
 }
 
+// "LV 1 ★★★" label on each level card
+.level-tag {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--primary);
+  margin: 0 0 0.75rem;
+}
+
+// The pixel font has no star symbol, so the stars use a normal font
+.stars {
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  vertical-align: middle;
+}
+
+// "CLEARED" / "BOSS FIGHT" — margin keeps long titles from overlapping it
+.status {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin: 0.75rem 0 0;
+}
+
 .badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0;
   white-space: nowrap;
 
   &-featured {
-    background: $apc-gold;
+    background: $apc-gold;   // APC gold
     color: #1b1b1b;
   }
 }
@@ -148,7 +167,7 @@
 
   li {
     background: var(--accent-soft);
-    border-radius: 999px;
+    border-radius: 0;
     padding: 0.3rem 0.9rem;
   }
 }
@@ -178,19 +197,20 @@
 }
 
 .chip {
-  border: 1px solid var(--border);
+  border: 3px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  font: inherit;
-  text-transform: capitalize;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  text-transform: uppercase;
   cursor: pointer;
 
   &-active {
-    background: $apc-blue;
-    border-color: $apc-blue;
-    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg);
   }
 }
 
@@ -201,7 +221,9 @@
   width: 100%;
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0;
+  border-width: 3px;
+  border-color: var(--border);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -364,7 +386,7 @@
   border: 1px solid $px-neon;
   background: transparent;
   color: var(--text);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.25rem 0.8rem;
   font: inherit;
   cursor: pointer;
@@ -447,7 +469,7 @@
   animation: float 3s ease-in-out infinite;
 
   @include respond($bp-tablet) {
-    width: 200px;
+    width: 180px;
     height: auto;
   }
 }

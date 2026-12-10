@@ -94,3 +94,88 @@
     padding-top: 0;
   }
 }
+
+/* ---------- Pixel game HUD ---------- */
+.header {
+  background: #000000;
+  border-bottom: 4px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+}
+
+.link {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  border-radius: 0;
+  color: #9be88f;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: #39ff14;
+  background: transparent;
+}
+
+.active {
+  color: #39ff14;
+  box-shadow: none;
+}
+
+/* Game-menu cursor next to the current page */
+.active::before {
+  content: "\25B6";
+  margin-right: 0.3rem;
+}
+
+.themeButton,
+.menuButton {
+  border-radius: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+}
+
+.themeButton {
+  background: #39ff14;
+  color: #031a03;
+}
+
+.menuButton {
+  color: #39ff14;
+  border-color: #39ff14;
+}
+
+.hud {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hudLabel {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: #39ff14;
+}
+
+.bar {
+  width: 120px;
+  height: 14px;
+  background: #000000;
+  outline: 3px solid #39ff14;
+  position: relative;
+}
+
+.bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #39ff14;
+}
+
+@media (min-width: 900px) {
+  .hud {
+    display: flex;
+  }
+}

@@ -6,9 +6,9 @@ import styles from './Header.module.css';
 
 const links = [
   { to: '/home', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
+  { to: '/projects', label: 'Levels' },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/guestbook', label: 'Guestbook' },
+  { to: '/guestbook', label: 'Save' },
   { to: '/credits', label: 'Credits' },
 ];
 
@@ -22,6 +22,15 @@ const Header = () => {
         <NavLink to="/home" className={styles.logo} onClick={() => setMenuOpen(false)}>
           N<span>V</span>
         </NavLink>
+
+        {/* Game HUD: XP bar (width set with CSS-in-JS) */}
+        <div className={styles.hud} aria-hidden="true">
+          <span className={styles.hudLabel}>XP</span>
+          <div className={styles.bar}>
+            <span style={{ width: '62%' }} />
+          </div>
+          <span className={styles.hudLabel}>LV 3</span>
+        </div>
 
         <button
           type="button"

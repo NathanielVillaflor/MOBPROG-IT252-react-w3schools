@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { profile } from '../data/content.js';
+import ProjectCard from '../components/ProjectCard.jsx';
+import { profile, projects } from '../data/content.js';
 import useReveal from '../hooks/useReveal.js';
 
 const Home = () => {
@@ -10,17 +11,6 @@ const Home = () => {
     <>
       <section className="hero">
         <div className="container hero-inner">
-          <div className="hero-text">
-            <p className="eyebrow">{role}</p>
-            <h1>
-              Hi, I&apos;m <span className="highlight">{name.split(' ')[0]}</span>.
-            </h1>
-            <p className="lead">{tagline}</p>
-            <div className="hero-actions">
-              <Link to="/projects" className="btn btn-primary">See my projects</Link>
-              <Link to="/guestbook" className="btn btn-outline">Sign the guestbook</Link>
-            </div>
-          </div>
           <img
             src="/images/alien-cat.svg"
             alt="Pixel alien cat mascot"
@@ -28,6 +18,30 @@ const Home = () => {
             width="140"
             height="130"
           />
+          <div className="dialog-box">
+            <p className="eyebrow">Player 1: {name.split(' ')[0]}</p>
+            {/* Real page heading for screen readers and the HTML validator */}
+            <h1 className="visually-hidden">{name}</h1>
+            <p className="lead">
+              {tagline}
+              <span className="blink" aria-hidden="true">_</span>
+            </p>
+            <div className="hero-actions">
+              <Link to="/projects" className="btn btn-primary">Press start</Link>
+              <Link to="/guestbook" className="btn btn-outline">Save point</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container section">
+        <h2>Select level</h2>
+        <div className="card-grid">
+          {projects
+            .filter((project) => project.onHome)
+            .map(({ id, ...project }, index) => (
+              <ProjectCard key={id} level={index + 1} compact {...project} />
+            ))}
         </div>
       </section>
 

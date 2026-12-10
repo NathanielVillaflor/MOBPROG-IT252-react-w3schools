@@ -4,7 +4,7 @@
 export const profile = {
   name: 'Nathaniel Villaflor',
   role: 'IT Student · Asia Pacific College',
-  tagline: 'I build web and mobile apps that are simple to use.', // TODO: write your own
+  tagline: "Hi! I'm an IT student at APC. I like playing and making games.",
   // Each string in this list shows as its own paragraph
   about: [
     'I Like to play games, such as Genshin Impact, Mobile Legends:Bang Bang, Roblox Etc.',
@@ -19,12 +19,16 @@ export const profile = {
 export const projects = [
   // TODO: replace with your real projects
   { id: 1, title: 'Personal Profile Website', course: 'MOBPROG', category: 'web', year: 2026, featured: true,
+    stars: 3, status: 'cleared', onHome: true,
     description: 'This site — a React portfolio with routing, a gallery and a guestbook.' },
   { id: 2, title: 'SWOSCAGCD', course: 'PBL', category: 'All Around System (Web/Mobile)', year: 2026, featured: false,
+    stars: 2, status: 'cleared', onHome: true,
     description: 'Smart Web Ordering System with Chatbot Assistance and Generative Cake Design. Ordering system with an AI chatbot and AI generated cake designs.' },
   { id: 3, title: 'Food Warmer Locker', course: 'Entrepreneurship', category: 'business', year: 2026, featured: false,
+    stars: 2, status: 'cleared',
     description: 'Business proposal for a heated pick-up locker for food orders.' },
   { id: 4, title: 'bWAPP Pentest Report', course: 'Web Security', category: 'security', year: 2026, featured: true,
+    stars: 1, status: 'boss', onHome: true,
     description: 'Group vulnerability assessment of an intentionally vulnerable web app.' },
 ];
 
