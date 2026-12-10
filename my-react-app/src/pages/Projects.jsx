@@ -2,17 +2,20 @@
 import { useCallback, useMemo, useState, useTransition } from 'react';
 import ProjectCard from '../components/ProjectCard.jsx';
 import { projects, categories } from '../data/content.js';
+import { useXP } from '../context/XPContext.jsx';
 
 const Projects = () => {
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [isPending, startTransition] = useTransition();
+  const { gain } = useXP();
 
   // useCallback: stable handler passed down to every filter button
   const handleFilter = useCallback((cat) => {
     // useTransition: filtering is marked non-urgent so the UI stays responsive
     startTransition(() => setCategory(cat));
-  }, []);
+    gain('filter-projects');
+  }, [gain]);
 
   // useMemo: only recompute when category or search text changes
   const filtered = useMemo(() => {
@@ -43,7 +46,10 @@ const Projects = () => {
         </div>
         <label className="search">
           <span className="visually-hidden">Search projects</span>
-          <input type="search" placeholder="Search projects…" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input type="search" placeholder="Search projects…" value={query} onChange={(e) => {
+              setQuery(e.target.value);
+              gain('filter-projects');
+            }} />
         </label>
       </div>
 

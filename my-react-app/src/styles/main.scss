@@ -618,3 +618,205 @@
     }
   }
 }
+
+// ---------- XP system: quest guide, pop-ups, arcade lock ----------
+.quest-guide {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 60;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1rem 2.5rem 1rem 1rem;
+  background: var(--surface);
+  @include pixel-border(var(--border));
+
+  @include respond($bp-tablet) {
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 360px;
+  }
+
+  &-cat {
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+
+  &-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  &-label {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  &-text {
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  &-reward {
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  &-hint {
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+  }
+
+  .btn {
+    font-size: 0.5rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  &-close {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.5rem;
+    background: none;
+    border: 0;
+    color: var(--primary);
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  // minimized version
+  &-tab {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 60;
+    padding: 0.7rem 0.9rem;
+    background: var(--primary);
+    color: var(--bg);
+    border: 0;
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    cursor: pointer;
+    @include pixel-border($px-ink, 3px, false);
+
+    @include respond($bp-tablet) {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+}
+
+.xp-toasts {
+  position: fixed;
+  top: 5rem;
+  right: 1rem;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.xp-toast {
+  padding: 0.6rem 0.9rem;
+  background: #000000;
+  color: $px-neon;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  @include pixel-border($px-neon, 3px, false);
+  animation: toast-in 0.25s steps(3);
+
+  &-big {
+    background: $px-neon;
+    color: #031a03;
+    font-size: 0.7rem;
+    @include pixel-border($apc-gold, 3px, false);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+.arcade-locked {
+  text-align: center;
+
+  .btn {
+    margin: 0.5rem 0 1rem;
+  }
+}
+
+.arcade-lock-icon {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.arcade-quests {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto;
+  max-width: 26rem;
+  text-align: left;
+
+  li {
+    padding: 0.2rem 0;
+    color: var(--muted);
+  }
+
+  .is-done {
+    color: var(--primary);
+  }
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  &.is-locked {
+    opacity: 0.6;
+  }
+}
+
+.arcade-back {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+// leave room at the bottom so the quest guide never hides the footer
+.site-footer {
+  padding-bottom: 9rem;
+
+  @include respond($bp-tablet) {
+    padding-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-toast {
+    animation: none;
+  }
+}

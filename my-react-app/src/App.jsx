@@ -3,6 +3,10 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import QuestGuide from './components/QuestGuide.jsx';
+import XPToasts from './components/XPToasts.jsx';
+import { useXP } from './context/XPContext.jsx';
+import { visitQuests } from './data/quests.js';
 import { useTheme } from './context/ThemeContext.jsx';
 import Home from './pages/Home.jsx';
 import StartScreen from './pages/StartScreen.jsx';
@@ -29,6 +33,12 @@ const App = () => {
   const { theme } = useTheme();
   const { pathname } = useLocation();
   const isStart = pathname === '/';
+  const { gain } = useXP();
+
+  // Visiting some pages completes a quest (only counts after Press start)
+  useEffect(() => {
+    if (visitQuests[pathname]) gain(visitQuests[pathname]);
+  }, [pathname, gain]);
 
   // useEffect: update the browser tab title and scroll to top on every page change
   useEffect(() => {
@@ -62,6 +72,8 @@ const App = () => {
         </Suspense>
       </main>
       {!isStart && <Footer />}
+      {!isStart && <QuestGuide />}
+      <XPToasts />
     </div>
   );
 };

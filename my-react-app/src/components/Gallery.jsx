@@ -2,8 +2,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import GalleryItem from './GalleryItem.jsx';
 import Modal from './Modal.jsx';
+import { useXP } from '../context/XPContext.jsx';
 
 const Gallery = ({ photos }) => {
+  const { gain } = useXP();
   const [activeTag, setActiveTag] = useState('all');
   const [selected, setSelected] = useState(null);
 
@@ -16,7 +18,13 @@ const Gallery = ({ photos }) => {
   );
 
   // useCallback keeps the same function between renders (works with memo)
-  const openPhoto = useCallback((photo) => setSelected(photo), []);
+  const openPhoto = useCallback(
+    (photo) => {
+      setSelected(photo);
+      gain('open-photo');
+    },
+    [gain]
+  );
   const closePhoto = useCallback(() => setSelected(null), []);
 
   return (

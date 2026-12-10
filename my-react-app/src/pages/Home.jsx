@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard.jsx';
 import { profile, projects } from '../data/content.js';
 import useReveal from '../hooks/useReveal.js';
+import { useXP } from '../context/XPContext.jsx';
 
 const Home = () => {
   const aboutRef = useReveal();
+  const { started, isMax, dispatch } = useXP();
   const { name, role, tagline, about, skills, email, github, linkedin } = profile;
 
   return (
@@ -27,8 +29,14 @@ const Home = () => {
               <span className="blink" aria-hidden="true">_</span>
             </p>
             <div className="hero-actions">
-              <Link to="/projects" className="btn btn-primary">Press start</Link>
-              <Link to="/guestbook" className="btn btn-outline">Save point</Link>
+              {/* Press start begins the quest; the guide then appears at the bottom */}
+              {isMax ? (
+                <Link to="/arcade" className="btn btn-primary">Play arcade</Link>
+              ) : (
+                <button type="button" className="btn btn-primary" onClick={() => dispatch({ type: 'START' })}>
+                  {started ? 'Show quest' : 'Press start'}
+                </button>
+              )}
             </div>
           </div>
         </div>

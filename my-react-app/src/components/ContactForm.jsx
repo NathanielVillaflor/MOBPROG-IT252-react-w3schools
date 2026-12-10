@@ -3,6 +3,7 @@
 // Note: nothing is saved yet (as required for the midterm)
 import { useEffect, useRef, useState } from 'react';
 import FormInput from './FormInput.jsx';
+import { useXP } from '../context/XPContext.jsx';
 
 const initialForm = {
   name: '',
@@ -20,6 +21,7 @@ const ContactForm = () => {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const nameRef = useRef(null);
+  const { gain } = useXP();
 
   // useRef: focus the first field when the page opens
   useEffect(() => {
@@ -61,6 +63,7 @@ const ContactForm = () => {
         form.interests.join(', ') || 'none'
       }\nMessage: ${form.message}`
     );
+    gain('sign-guestbook');
     setForm(initialForm);
     nameRef.current?.focus();
   };

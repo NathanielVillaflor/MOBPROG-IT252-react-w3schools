@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext.jsx';
+import { useXP } from '../context/XPContext.jsx';
 import styles from './Header.module.css';
 
 const links = [
@@ -15,6 +16,7 @@ const links = [
 
 const Header = () => {
   const { theme, dispatch } = useTheme();
+  const { level, progress, isMax, gain } = useXP();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -25,12 +27,19 @@ const Header = () => {
         </NavLink>
 
         {/* Game HUD: XP bar (width set with CSS-in-JS) */}
-        <div className={styles.hud} aria-hidden="true">
+        <div
+          className={styles.hud}
+          role="progressbar"
+          aria-label={`Level ${level} experience`}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={progress}
+        >
           <span className={styles.hudLabel}>XP</span>
           <div className={styles.bar}>
-            <span style={{ width: '62%' }} />
+            <span style={{ width: `${progress}%` }} />
           </div>
-          <span className={styles.hudLabel}>LV 3</span>
+          <span className={styles.hudLabel}>{isMax ? 'LV MAX' : `LV ${level}`}</span>
         </div>
 
         <button
@@ -52,12 +61,16 @@ const Header = () => {
               className={({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link)}
             >
               {label}
+              {to === '/arcade' && !isMax && <span aria-label=" (locked)"> 🔒</span>}
             </NavLink>
           ))}
           <button
             type="button"
             className={styles.themeButton}
-            onClick={() => dispatch({ type: 'TOGGLE' })}
+            onClick={() => {
+              dispatch({ type: 'TOGGLE' });
+              gain('toggle-theme');
+            }}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
             {theme === 'light' ? '☾ Dark' : '☀ Light'}
