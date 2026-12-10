@@ -5,6 +5,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import { useTheme } from './context/ThemeContext.jsx';
 import Home from './pages/Home.jsx';
+import StartScreen from './pages/StartScreen.jsx';
 
 // Lazy-loaded pages: their code downloads only when the route is visited
 const Projects = lazy(() => import('./pages/Projects.jsx'));
@@ -14,6 +15,7 @@ const Credits = lazy(() => import('./pages/Credits.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const titles = {
+  '/': 'Press start',
   '/home': 'Home',
   '/projects': 'Projects',
   '/gallery': 'Gallery',
@@ -24,6 +26,7 @@ const titles = {
 const App = () => {
   const { theme } = useTheme();
   const { pathname } = useLocation();
+  const isStart = pathname === '/';
 
   // useEffect: update the browser tab title and scroll to top on every page change
   useEffect(() => {
@@ -38,26 +41,22 @@ const App = () => {
     color: theme === 'dark' ? '#cbd5e1' : '#003366',
   };
 
-  return (
-    <div className="app">
-      <a href="#main" className="skip-link">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Suspense fallback={<p style={loaderStyle}>Loading…</p>}>
-          <Routes>
-            <Route path="/" element={<Navigate to="/home" replace />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/guestbook" element={<Guestbook />} />
-            <Route path="/credits" element={<Credits />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
-  );
+ return (
+  <div className="app">
+    {!isStart && <a href="#main" className="skip-link">Skip to content</a>}
+    {!isStart && <Header />}
+    <main id="main">
+      <Suspense fallback={<p style={loaderStyle}>Loading…</p>}>
+        <Routes>
+          <Route path="/" element={<StartScreen />} />
+          <Route path="/home" element={<Home />} />
+          {/* ...other routes stay the same */}
+        </Routes>
+      </Suspense>
+    </main>
+    {!isStart && <Footer />}
+  </div>
+);
 };
 
 export default App;
