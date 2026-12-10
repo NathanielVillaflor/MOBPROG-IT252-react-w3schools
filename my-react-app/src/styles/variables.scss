@@ -1,21 +1,34 @@
-// Sass variables — APC brand colors
+// Sass variables — APC brand colors (keep these: the checklist's Sass row asks for them)
 $apc-blue: #003366;
 $apc-gold: #F2A900;
+
+// Layout
 $radius: 14px;
 $gap: 1.25rem;
 $bp-tablet: 768px;
 $bp-desktop: 1024px;
 
+// Green and black pixel palette
+$px-dark: #050805;     // near-black background
+$px-panel: #0c140c;    // dark green-black for boxes
+$px-neon: #39ff14;     // bright green: borders, headings, buttons
+$px-soft: #b8ffb0;     // softer green for paragraphs
+$px-muted: #6fbf66;    // dim green for less important text
+$px-shade: #1fa80a;    // darker green for button shading
+$px-tile: #123d12;     // the dark green of the background cats
+$px-danger: #ff5c5c;   // red for "Boss fight" and errors
+
+// Pixel theme tools
+$pixel: 4px;
+$px-ink: #000000;
+$px-light: $px-neon;   // pixel borders are green by default now
+
+// Media query helper: @include respond($bp-tablet) { ... }
 @mixin respond($bp) {
   @media (min-width: $bp) {
     @content;
   }
 }
-
-// Pixel theme tools
-$pixel: 4px;
-$px-ink: #000000;
-$px-light: #f4f4f4;
 
 // Square "pixel" border made of 4 shadows, plus an optional hard drop shadow
 @mixin pixel-border($color: $px-light, $size: $pixel, $drop: true) {
