@@ -62,8 +62,8 @@ export const photos = [
     alt: 'View down a stairwell with wooden railings, iron balusters and marble steps',
   },
   {
-    id: 6, src: 'images/friends.jpg', tag: 'friends', caption: 'Game Night Squad',
-    description: 'Mobile games and peace signs with my friends from the Student Builder Group.',
+    id: 6, src: 'images/friends.jpg', tag: 'friends', caption: "Heaven's Name",
+    description: 'Me and my Teammates during the SOCIT Mobile Legends Tournament',
     alt: 'Five friends around a white table with their phones, posing for the camera',
   },
 ];
