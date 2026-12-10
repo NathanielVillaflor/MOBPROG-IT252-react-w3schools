@@ -5,34 +5,35 @@
   box-sizing: border-box;
 }
 
+/* Day level: light green screen, black text */
 :root {
   --font-pixel: "Press Start 2P", monospace;
   --font-body: "VT323", monospace;
-  --primary: #003366;
-  --accent: #F2A900;
-  --accent-soft: rgba(242, 169, 0, 0.18);
-  --bg: #f6f7fb;
+  --primary: #0b6b00;
+  --accent: #128a0a;
+  --accent-soft: rgba(57, 255, 20, 0.2);
+  --bg: #e6ffe0;
   --surface: #ffffff;
-  --text: #1b2333;
-  --muted: #5b6577;
-  --border: #dde2ec;
-  --link: #00509e;
-  --link-visited: #5a3d8a;
+  --text: #031a03;
+  --muted: #2f5a2a;
+  --border: #031a03;
+  --link: #0b6b00;
+  --link-visited: #4b6b00;
   --error: #b42318;
 }
 
+/* Night level: black screen, green text */
 [data-theme="dark"] {
-  --primary: #8fb8ff;
-  --accent: #F2A900;
-  --accent-soft: rgba(242, 169, 0, 0.16);
-  --bg: #0d1524;
-  --surface: #152036;
-  --text: #e6ebf5;
-  --muted: #a3afc4;
-  --border: #26344f;
-  --link: #9cc3ff;
-  --link-visited: #c7a8ff;
-  --error: #ff8a80;
+  --primary: #39ff14;
+  --accent: #39ff14;
+  --bg: #050805;
+  --surface: #0c140c;
+  --text: #b8ffb0;
+  --muted: #6fbf66;
+  --border: #39ff14;
+  --link: #39ff14;
+  --link-visited: #9be88f;
+  --error: #ff5c5c;
 }
 
 html {
@@ -45,7 +46,17 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(127, 127, 127, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 127, 127, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Night mode: alien cat wallpaper */
+[data-theme="dark"] body {
+  background-image: url("/images/alien-cat-tile.svg");
+  background-size: 112px 104px;
 }
 
 img {

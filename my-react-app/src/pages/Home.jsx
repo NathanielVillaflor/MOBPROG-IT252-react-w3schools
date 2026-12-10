@@ -21,8 +21,13 @@ const Home = () => {
               <Link to="/guestbook" className="btn btn-outline">Sign the guestbook</Link>
             </div>
           </div>
-          {/* TODO: replace with <img src=".../me.jpg" alt="Portrait of ..."> */}
-          <div className="avatar" aria-hidden="true">NV</div>
+          <img
+            src="/images/alien-cat.svg"
+            alt="Pixel alien cat mascot"
+            className="mascot"
+            width="140"
+            height="130"
+          />
         </div>
       </section>
 

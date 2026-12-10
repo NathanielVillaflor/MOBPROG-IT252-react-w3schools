@@ -48,7 +48,8 @@ export const credits = [
   { name: 'W3Schools React Tutorial', url: 'https://www.w3schools.com/react/', use: 'ES6, forms, CSS styling lessons' },
   { name: 'Sass', url: 'https://sass-lang.com/', use: 'SCSS variables and nesting' },
   { name: 'MDN — IntersectionObserver', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API', use: 'Scroll reveal effect' },
-  { name: 'Google Fonts', url: 'https://fonts.google.com/', use: 'Typefaces (if you add any)' },
+  { name: 'Google Fonts', url: 'https://fonts.google.com/', use: 'Press Start 2P and VT323 pixel fonts' },
+  { name: 'Alien cat pixel art', url: '/images/alien-cat.svg', use: 'My own mascot design, drawn with AI help' },
   { name: 'Claude (AI assistant)', url: 'https://claude.ai/', use: 'Code generation help — see AI links below' },
 ];
 
